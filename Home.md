@@ -69,7 +69,7 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
        ”required”: [”name”,”author”,”version”,”description”,"documentation","setup","requiredMemory","commands"]
        }
     }        
-     
+   ```  
 
 ## 2. Tool configurators
 ## 3. Defining your own tool repository 
