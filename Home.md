@@ -43,7 +43,7 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
 	         "type": "object",
                  "properties": {
                     "name": {"type": "string" },
-                    "type": {"type": "string" },
+                    "type": {"type": "enum":["int","file","string","double","directory"]},
                     "required": {"type": "string" },
                     "description": { "type": "string" }
                   }
@@ -64,9 +64,9 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
               }
             }
         }
+     }
     }
- }
-}        
+   }        
      
 
 ## 2. Tool configurators
