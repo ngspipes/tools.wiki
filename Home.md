@@ -43,7 +43,7 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
 	          "type": "object",
                   "properties": {
                     "name": {"type": "string" },
-                    "type": {"type": "enum":["int","file","string","double","directory"]},
+                    "type": {"type": "enum": ["int","file","string","double","directory"]},
                     "required": {"type": "string" },
                     "description": { "type": "string" }
                   }
@@ -56,14 +56,14 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
                   "properties": {
                     "name": {"type": "string"},
                     "description": {"type": "string"},
-                    "type": {"type": "enum":["directory_dependent","file_dependent","independent"]},
+                    "type": {"type": "enum": ["directory_dependent","file_dependent","independent"]},
                     "input_name": {"type": "string"},
                     "value": { "type": "string" }
                   }
                 }
               }
             },
-            "required":["name","command","description","priority","arguments","outputs"]
+            "required": ["name","command","description","priority","arguments","outputs"]
           }
         },
        ”required”: [”name”,”author”,”version”,”description”,"documentation","setup","requiredMemory","commands"]
