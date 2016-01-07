@@ -9,7 +9,7 @@ The _NGSPipes repository_ is a component of our system that contains all the inf
 For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections 1 and 2, respectively.
 
 ## 1. Tool descriptors
-
+``
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
