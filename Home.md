@@ -16,20 +16,20 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
       "properties": {
       "name": { "type": "string" },
       "author": {"type": "string"},
-    "version": { "type": "string"},
-    "description": {"type": "string"},
-    "documentation": {
-      "type": "array",
-      "items": { "type": "string" }
-     },
-    "setup": {
-      "type": "array",
-       "items": { "type": "string" }
-    },
-    "requiredMemory": { "type": "integer" },
-    "commands": {
-      "type": "array",
-      "items": {
+      "version": { "type": "string"},
+      "description": {"type": "string"},
+      "documentation": {
+        "type": "array",
+        "items": { "type": "string" }
+       },
+      "setup": {
+        "type": "array",
+        "items": { "type": "string" }
+       },
+      "requiredMemory": { "type": "integer" },
+      "commands": {
+        "type": "array",
+        "items": {
           "type": "object",
           "properties": {
             "name": { "type": "string" },
@@ -40,8 +40,8 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
             "arguments": {
               "type": "array",
               "items": {
-				  "type": "object",
-                  "properties": {
+	         type": "object",
+                 "properties": {
                     "name": {"type": "string" },
                     "type": {"type": "string" },
                     "required": {"type": "string" },
@@ -52,8 +52,8 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
             "outputs": {
               "type": "array",
               "items":{
-                  "type": "object",
-                  "properties": {
+                 "type": "object",
+                 "properties": {
                     "name": {"type": "string"},
                     "description": {"type": "string"},
                     "type": { "type": "string"},
