@@ -9,6 +9,66 @@ The _NGSPipes repository_ is a component of our system that contains all the inf
 For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections 1 and 2, respectively.
 
 ## 1. Tool descriptors
+
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "author": {"type": "string"},
+    "version": { "type": "string"},
+    "description": {"type": "string"},
+    "documentation": {
+      "type": "array",
+      "items": { "type": "string" }
+     },
+    "setup": {
+      "type": "array",
+       "items": { "type": "string" }
+    },
+    "requiredMemory": { "type": "integer" },
+    "commands": {
+      "type": "array",
+      "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "command": {"type": "string"},
+            "description": {"type": "string" },
+            "priority": { "type": "integer" },
+            "argumentsProcessor": { "type": "string" },
+            "arguments": {
+              "type": "array",
+              "items": {
+				  "type": "object",
+                  "properties": {
+                    "name": {"type": "string" },
+                    "type": {"type": "string" },
+                    "required": {"type": "string" },
+                    "description": { "type": "string" }
+                  }
+                }
+            },
+            "outputs": {
+              "type": "array",
+              "items":{
+                  "type": "object",
+                  "properties": {
+                    "name": {"type": "string"},
+                    "description": {"type": "string"},
+                    "type": { "type": "string"},
+                    "input_name": {"type": "string"},
+                    "value": { "type": "string" }
+                  }
+                }
+              }
+            }
+        }
+    }
+ }
+}        
+     
+
 ## 2. Tool configurators
 ## 3. Defining your own tool repository 
 ### 3.1. Using our support library
