@@ -66,7 +66,7 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
             "required": ["name","command","description","priority","arguments","outputs"]
           }
         },
-       ”required”: [”name”,”author”,”version”,”description”,"documentation","setup","requiredMemory","commands"]
+       "required": ["name","author","version","description","documentation","setup","requiredMemory","commands"]
        }
     }        
    ```  
