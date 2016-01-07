@@ -40,7 +40,7 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
             "arguments": {
               "type": "array",
               "items": {
-	         type": "object",
+	         "type": "object",
                  "properties": {
                     "name": {"type": "string" },
                     "type": {"type": "string" },
