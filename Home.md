@@ -14,46 +14,46 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
       "$schema": "http://json-schema.org/draft-04/schema#",
       "type": "object",
       "properties": {
-      "name": { "type": "string" },
-      "author": {"type": "string"},
-      "version": { "type": "string"},
-      "description": {"type": "string"},
-      "documentation": {
-        "type": "array",
-        "items": { "type": "string" }
-       },
-      "setup": {
-        "type": "array",
-        "items": { "type": "string" }
-       },
-      "requiredMemory": { "type": "integer" },
-      "commands": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "name": { "type": "string" },
-            "command": {"type": "string"},
-            "description": {"type": "string" },
-            "priority": { "type": "integer" },
-            "argumentsProcessor": { "type": "string" },
-            "arguments": {
-              "type": "array",
-              "items": {
-	         "type": "object",
-                 "properties": {
+        "name": { "type": "string" },
+        "author": {"type": "string"},
+        "version": { "type": "string"},
+        "description": {"type": "string"},
+        "documentation": {
+          "type": "array",
+          "items": { "type": "string" }
+         },
+        "setup": {
+          "type": "array",
+          "items": { "type": "string" }
+         },
+        "requiredMemory": { "type": "integer" },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "command": {"type": "string"},
+              "description": {"type": "string" },
+              "priority": { "type": "integer" },
+              "argumentsProcessor": { "type": "string" },
+              "arguments": {
+                "type": "array",
+                "items": {
+	          "type": "object",
+                  "properties": {
                     "name": {"type": "string" },
                     "type": {"type": "enum":["int","file","string","double","directory"]},
                     "required": {"type": "string" },
                     "description": { "type": "string" }
                   }
-                }
-            },
-            "outputs": {
-              "type": "array",
-              "items":{
-                 "type": "object",
-                 "properties": {
+                 }
+               },
+              "outputs": {
+                "type": "array",
+                "items":{
+                  "type": "object",
+                  "properties": {
                     "name": {"type": "string"},
                     "description": {"type": "string"},
                     "type": {"type": "enum":["directory_dependent","file_dependent","independent"]},
@@ -63,9 +63,10 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
                 }
               }
             }
-        }
-      }
-     }
+          }
+        },
+       ”required”: [”name”,”author”,”version”,”description”,"documentation","setup","requiredMemory","commands"]
+       }
     }        
      
 
