@@ -56,7 +56,7 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
                   "properties": {
                     "name": {"type": "string"},
                     "description": {"type": "string"},
-                    "type": {"type": "enum": ["directory_dependent","file_dependent","independent"]},
+                    "type": {"type": { "enum": ["directory_dependent","file_dependent","independent"]}},
                     "input_name": {"type": "string"},
                     "value": { "type": "string" }
                   }
