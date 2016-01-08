@@ -97,7 +97,10 @@ The format of this file is given by the following JSON schema:
 As an example,  please see the tools descriptors that we have included in our repository example, such as the velvet descriptor (https://github.com/ngspipes/Repository/blob/master/Velvet/Descriptor.json) and the trimommatic descriptor (https://github.com/ngspipes/Repository/blob/master/Trimmomatic/Descriptor.json).  In our repository support library, each tool descriptor must be defined in a file named as `Descriptor.json`.
 
 As defined on the previous JSON schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The _version_ property describes the version of the executable that is being considered by this descriptor. The _documentation_ property allows to add a collection of links that contains documentation about the tool. The _setup_ property contains all the __scripts__ that must be executed before executing any command within the tool. For instance, for executing the Trimmomatic tool, it must be previously installed the Java RunTime Environment. Thus, in the Trimmomatic descriptor, we include the following setup: 
+
 ```json "setup" : [ "apt-get install -y default-jre" ]```.
+
+
 
 ##  <a name="head3"></a>3. Tool configurators
 
