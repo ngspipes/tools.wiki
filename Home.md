@@ -1,15 +1,15 @@
 # NGSPipes repository
 
-The _NGSPipes repository_ is a component of our system that contains all the information related to the available tools which can be used when defining a pipeline.  We provide a repository prototype that contains some tools to test our system, which can be found in https://github.com/ngspipes/Repository/ .  User made repositories can be used, as it will be explained in  [Section 4](#head1). This component has to supply the following information:
+The _NGSPipes repository_ is a component of our system that contains all the information related to the available tools which can be used when defining a pipeline.  We provide a repository prototype that contains some tools to test our system, which can be found in https://github.com/ngspipes/Repository/ .  User made repositories can be used, as it will be explained in  Section [4](#head4). This component has to supply the following information:
 * a list of _tool names_;
 * a list of _tool descriptors_;
 * a list of _tool logotypes_ (optional);
 * a list of _configurators_ of a given tool;
 * a list of the names of the configurators available for a given tool.
 
-For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections 2 and 3, respectively.
+For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections [2](#head2) and [3](#head3), respectively.
 
-## 1. Tool names
+##  <a name="head1"></a>1. Tool names
 The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a json format in a file designed by tools.json. In our repository example and thus in our support implementation, this file appears at the root of the repository ( please, see https://github.com/ngspipes/Repository ). The format of this file is given by the following json schema:
 
 ```json
@@ -27,7 +27,7 @@ The repository is composed by a list of tools. All the tools names that are avai
 ```
 
 
-## 2. Tool descriptors
+##  <a name="head2"></a>2. Tool descriptors
 
 To each available tool in our system, we have a _tool descriptor_, _i.e._, a json file responsible for supplying all the information needed about the tool, such as the memory needed to execute it, the commands and the arguments of each command.
 The format of this file is given by the following json schema: 
@@ -98,7 +98,7 @@ As an example,  please see the tools descriptors that we have included in our re
 As defined on the previous json schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The 
 
 
-## 3. Tool configurators
+##  <a name="head3"></a>3. Tool configurators
 
 ### 3.1. List of tool configurators
 
@@ -135,7 +135,7 @@ As defined on the previous json schema, a tool description must include its _nam
 }
 ```
 
-## <a name="head1"></a>4. Defining your own tool repository 
+## <a name="head4"></a>4. Defining your own tool repository 
 ### 4.1. Using our support library
 ### 4.2. Defining a support library
 
