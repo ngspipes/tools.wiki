@@ -68,7 +68,7 @@ The format of this file is given by the following JSON schema:
                   "properties": {
                     "name": {"type": "string" },
                     "type": {"type": { "enum": ["int","file","string","double","directory"]}},
-                    "required": {"type": "string" },
+                    "required": {"type": "enum": ["true","false"]} },
                     "description": { "type": "string" }
                   },
                   "required": ["name", "type", "required","description"]
@@ -106,7 +106,7 @@ _commands_ is an array of JSON objects that describes each command within a tool
 For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_ , its _arguments_ and its _outputs_. The priority of each command within a tool is important to define execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` used files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly but which is needed. The _argumentsProcessor_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
 The _arguments_ and the _outputs_ are both arrays of JSON objects. 
 
-_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _type_, if it is _required_ and its _description_.
+_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _type_, if it is _required_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _required_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument.
 
 
 
