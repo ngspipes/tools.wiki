@@ -1,6 +1,6 @@
 # NGSPipes repository
 
-The _NGSPipes repository_ is a component of our system that contains all the information related to the available tools which can be used when defining a pipeline.  We provide a repository prototype that contains some tools to test our system, which can be found in https://github.com/ngspipes/Repository/ .  User made repositories can be used, as it will be explained in Section 4 [link text](#Section 4). This component has to supply the following information:
+The _NGSPipes repository_ is a component of our system that contains all the information related to the available tools which can be used when defining a pipeline.  We provide a repository prototype that contains some tools to test our system, which can be found in https://github.com/ngspipes/Repository/ .  User made repositories can be used, as it will be explained in  [Section 4](#4. Defining your own tool repository). This component has to supply the following information:
 * a list of _tool names_;
 * a list of _tool descriptors_;
 * a list of _tool logotypes_ (optional);
