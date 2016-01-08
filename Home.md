@@ -84,7 +84,8 @@ The format of this file is given by the following JSON schema:
                     "type": {"type": { "enum": ["directory_dependent","file_dependent","independent"]}},
                     "input_name": {"type": "string"},
                     "value": { "type": "string" }
-                  }
+                  },
+                 "required": ["name", "type", "description","type", "input_name","value"]
                 }
               }
             },
