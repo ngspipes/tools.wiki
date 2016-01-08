@@ -12,7 +12,17 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
 ## 1. Tool names
 
 ```json
-
+    {
+     "$schema": "http://json-schema.org/draft-04/schema#",
+     "type": "object",
+     "properties": {
+       "toolsName": {
+          "type": "array",
+          "items":{ "type": "string" }   
+       },
+     "required": [ "toolsName" ]
+     }
+  }
 ```
 
 ## 2. Tool descriptors
