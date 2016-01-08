@@ -10,7 +10,7 @@ The _NGSPipes repository_ is a component of our system that contains all the inf
 For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections [2](#head2) and [3](#head3), respectively.
 
 ##  <a name="head1"></a>1. Tool names
-The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a json format in a file designed by tools.json. In our repository example and thus in our support implementation, this file appears at the root of the repository ( please, see https://github.com/ngspipes/Repository ). The format of this file is given by the following json schema:
+The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a JSON format in a file designed by `tools.json`. In our repository example and thus in our support implementation, this file appears at the root of the repository ( please, see https://github.com/ngspipes/Repository ). The format of this file is given by the following JSON schema:
 
 
 ```javascript
@@ -31,7 +31,7 @@ The repository is composed by a list of tools. All the tools names that are avai
 ##  <a name="head2"></a>2. Tool descriptors
 
 To each available tool in our system, we have a _tool descriptor_, _i.e._, a json file responsible for supplying all the information needed about the tool, such as the memory needed to execute it, the commands and the arguments of each command.
-The format of this file is given by the following json schema: 
+The format of this file is given by the following JSON schema: 
 
 ```json
     {
@@ -94,7 +94,7 @@ The format of this file is given by the following json schema:
        }
     }        
    ```  
-As an example,  please see the tools descriptors that we have included in our repository example, such as the velvet descriptor (https://github.com/ngspipes/Repository/blob/master/Velvet/Descriptor.json) and the trimommatic descriptor (https://github.com/ngspipes/Repository/blob/master/Trimmomatic/Descriptor.json). 
+As an example,  please see the tools descriptors that we have included in our repository example, such as the velvet descriptor (https://github.com/ngspipes/Repository/blob/master/Velvet/Descriptor.json) and the trimommatic descriptor (https://github.com/ngspipes/Repository/blob/master/Trimmomatic/Descriptor.json).  In our repository support library, each tool descriptor must be defined in a file named as `Descriptor.json`.
 
 As defined on the previous json schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The 
 
