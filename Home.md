@@ -25,7 +25,7 @@ The repository is composed by a list of tools. All the tools names that are avai
      }
   }
 ```
-As an example,  please see the tools descriptors that we have included in our repository example, such as the velvet descriptor (https://github.com/ngspipes/Repository/blob/master/Velvet/Descriptor.json) and the trimommatic descriptor (https://github.com/ngspipes/Repository/blob/master/Trimmomatic/Descriptor.json), 
+
 
 ## 2. Tool descriptors
 
@@ -93,7 +93,9 @@ The format of this file is given by the following json schema:
        }
     }        
    ```  
+As an example,  please see the tools descriptors that we have included in our repository example, such as the velvet descriptor (https://github.com/ngspipes/Repository/blob/master/Velvet/Descriptor.json) and the trimommatic descriptor (https://github.com/ngspipes/Repository/blob/master/Trimmomatic/Descriptor.json). 
 
+As defined on the previous json schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The 
 
 
 ## 3. Tool configurators
