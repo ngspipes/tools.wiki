@@ -68,7 +68,7 @@ The format of this file is given by the following JSON schema:
                   "properties": {
                     "name": {"type": "string" },
                     "type": {"type": { "enum": ["int","file","string","double","directory"]}},
-                    "required": {"type": "enum": ["true","false"]} },
+                    "required": {"type": { "enum": ["true","false"]} },
                     "description": { "type": "string" }
                   },
                   "required": ["name", "type", "required","description"]
