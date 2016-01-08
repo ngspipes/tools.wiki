@@ -101,9 +101,11 @@ As defined on the previous JSON schema, a tool description must include its _nam
  "setup" : [ "apt-get install -y default-jre" ]
 ```
 
-_command_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool as only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
+_commands_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool as only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
+For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_ , its _arguments_ and its _outputs_. The priority of each command within a tool is important to define execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, velveth used files produced by velvetg. If the files are already produced, then it is not necessary to execute velvetg if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that velvetg is executed before velveth. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly but which is needed.
 
 
+Processor knows how to concatenate the arguments, he knows if arguments are passed as argName=argValue OR argName:argValue OR argName-argValue.
 
 ##  <a name="head3"></a>3. Tool configurators
 
