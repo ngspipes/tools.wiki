@@ -10,6 +10,7 @@ The _NGSPipes repository_ is a component of our system that contains all the inf
 For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections 2 and 3, respectively.
 
 ## 1. Tool names
+The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a json format in a file designed by tools.json. In our repository example and thus in our support implementation, this file appears at the root of the repository ( please, see https://github.com/ngspipes/Repository ). The format of this file is given by the following json schema:
 
 ```json
     {
