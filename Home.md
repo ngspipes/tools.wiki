@@ -98,7 +98,10 @@ As an example,  please see the tools descriptors that we have included in our re
 
 As defined on the previous JSON schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The _version_ property describes the version of the executable that is being considered by this descriptor. The _documentation_ property allows to add a collection of links that contains documentation about the tool. The _setup_ property contains all the __scripts__ that must be executed before executing any command within the tool. For instance, for executing the Trimmomatic tool, it must be previously installed the Java RunTime Environment. Thus, in the Trimmomatic descriptor, we include the following setup: 
 ```json 
- "setup" : [ "apt-get install -y default-jre" ]```.
+ "setup" : [ "apt-get install -y default-jre" ]
+```
+
+_command_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool as only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
 
 
 
