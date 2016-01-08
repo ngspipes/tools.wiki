@@ -89,6 +89,42 @@ For defining the _tool descriptors_ and _configurators_, we have defined json sc
    ```  
 
 ## 3. Tool configurators
+
+### 3.1. List of tool configurators
+
+```json
+"$schema": "http://json-schema.org/draft-04/schema#",
+     "type": "object",
+     "properties": {
+       "configuratorName": {
+          "type": "array",
+          "items":{ "type": "string" }   
+       },
+     "required": [ "configuratorName" ]
+     }
+  }
+```
+
+
+
+### 3.2. Tool Configurators
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "name": {"type": "string" },
+    "uri": { "type": "string" },
+    "setup": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": [ "name","uri","setup" ]
+}
+```
+
 ## 4. Defining your own tool repository 
 ### 4.1. Using our support library
 ### 4.2. Defining a support library
