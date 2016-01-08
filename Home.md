@@ -85,7 +85,7 @@ The format of this file is given by the following JSON schema:
                     "input_name": {"type": "string"},
                     "value": { "type": "string" }
                   },
-                 "required": ["name", "type", "description","type", "input_name","value"]
+                 "required": ["name","description","type", "input_name","value"]
                 }
               }
             },
@@ -108,6 +108,12 @@ For each _command_ in the array _commands_ it must exist its _name_, the _comman
 The _arguments_ and the _outputs_ are both arrays of JSON objects. 
 
 _arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _type_, if it is _required_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _required_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument.
+
+_output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `type`, `description`,`input_name`,`value`.
+
+value, the output value set by the command.
+
+ input name,  i.e., the name of the argument of the origin
 
 
 
