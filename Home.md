@@ -107,13 +107,76 @@ _commands_ is an array of JSON objects that describes each command within a tool
 For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_ , its _arguments_ and its _outputs_. The priority of each command within a tool is important to define execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` used files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly but which is needed. The _argumentsProcessor_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
 The _arguments_ and the _outputs_ are both arrays of JSON objects. 
 
-_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _type_, if it is _required_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _required_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument.
+_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _type_, if it is _required_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _required_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
 
-_output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `type`, `description`,`input_name`,`value`.
+```json
+{
+	"name" : "outputFile",
+	"type" : "file",
+        "required" : false,
+	"description" : "Specifies the name of output file."
+},
+{
+	"name" : "inputFile",
+	"type" : "file",
+	"required" : false,
+	"description" : "Specifies the path to the fastq input file."
+},
+```
 
-value, the output value set by the command.
+_output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `type`, `description`,`input_name` and `value`. As an example, an taking into account the previous example of `trimmomatic`for SINGLE END data, the output is described in the tool description as:
 
- input name,  i.e., the name of the argument of the origin
+```json
+{
+	"name" : "outputFile",
+	"description" : "",
+	"type" : "file_dependent",
+	"value" : "",
+	"input_name" : "outputFile"
+},
+```
+
+As we can see in the example, this output is a 
+"file_dependent" since its value is specified in the argument outputFile.
+Thus, the `input name` is the name of the argument that is defined also in the json description. 
+
+There are other two types of outputs besides `file_dependent`, namely the `directory_dependent`and `independent`.
+`directory_dependent`is when an output value that is conditioned to an specified directory as an argument. As an example, consider the `velvet`tool, where the commands outputs are of this type because they will be write to a directory, specified in the argument `output_directory`:
+
+```json
+    {
+    "name" : "output_directory",
+    "type" : "directory",
+    "required" : "true",
+    "description" : "Directory where will be output files"
+    }
+```
+An example of the output in descriptor file will be like:
+```json
+    {
+    "name" : "stats",
+    "description" : "",
+    "type" : "directory_dependent",
+    "input_name" : "output_directory",
+    "value" : "stats.txt"
+    }
+```
+
+The `independent`type is used when an output value is specified inside of command and isn't affected by any argument. An example of the output in descriptor file will be like:
+
+```json
+    {
+    "name" : "output",
+    "description" : "",
+    "type" : "independent",
+    "input_name" : "",
+    "value" : "output.txt"
+    }
+```
+
+
+
+
 
 
 
