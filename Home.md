@@ -1,6 +1,6 @@
 # NGSPipes repository
 
-The _NGSPipes repository_ is a component of our system that contains all the information related to the available tools which can be used when defining a pipeline.  We provide a repository prototype that contains some tools to test our system, which can be found in https://github.com/ngspipes/Repository/ .  User made repositories can be used, as it will be explained in  Section [4](#head4). This component has to supply the following information:
+The _NGSPipes repository_ is a component of our system that contains all the information related to the available tools which can be used when defining a pipeline.  We provide a repository prototype that contains some tools to test our system, which can be found in https://github.com/ngspipes/tools .  User made repositories can be used, as it will be explained in  Section [4](#head4). This component has to supply the following information:
 * a list of _tool names_;
 * a list of _tool descriptors_;
 * a list of _tool logotypes_ (optional);
@@ -10,7 +10,7 @@ The _NGSPipes repository_ is a component of our system that contains all the inf
 For defining the _tool descriptors_ and _configurators_, we have defined json schemas, which we be presented in Sections [2](#head2) and [3](#head3), respectively.
 
 ##  <a name="head1"></a>1. Tool names
-The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a JSON format in a file designed by `tools.json`. In our repository example and thus in our support implementation, this file appears at the root of the repository ( please, see the [repository](https://github.com/ngspipes/Repository)). The format of this file is given by the following JSON schema:
+The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a JSON format in a file designed by `tools.json`. In our repository example and thus in our support implementation, this file appears at the root of the repository ( please, see the [tool's repository](https://github.com/ngspipes/tools)). The format of this file is given by the following JSON schema:
 
 
 ```javascript
@@ -60,18 +60,18 @@ The format of this file is given by the following JSON schema:
               "command": {"type": "string"},
               "description": {"type": "string" },
               "priority": { "type": "integer" },
-              "argumentsProcessor": { "type": "string" },
+              "argumentsComposer": { "type": "string" },
               "arguments": {
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
                     "name": {"type": "string" },
-                    "type": {"type": { "enum": ["int","file","string","double","directory"]}},
-                    "required": {"type": { "enum": ["true","false"]} },
+                    "argumentType": {"type": { "enum": ["int","file","string","double","directory"]}},
+                    "isRequired": {"type": { "enum": ["true","false"]} },
                     "description": { "type": "string" }
                   },
-                  "required": ["name", "type", "required","description"]
+                  "required": ["name", "argumentType", "isRequired","description"]
                  }
                },
               "outputs": {
@@ -81,64 +81,80 @@ The format of this file is given by the following JSON schema:
                   "properties": {
                     "name": {"type": "string"},
                     "description": {"type": "string"},
-                    "type": {"type": { "enum": ["directory_dependent","file_dependent","independent"]}},
-                    "input_name": {"type": "string"},
+                    "outputType": {"type": { "enum": ["directory_dependent","file_dependent","independent"]}},
+                    "argumentName": {"type": "string"},
                     "value": { "type": "string" }
                   },
-                 "required": ["name","description","type", "input_name","value"]
+                 "required": ["name","description","outputType", "argumentName","value"]
                 }
               }
             },
-            "required": ["name","command","description","priority", "argumentsProcessor", "arguments","outputs"]
+            "required": ["name","command","description","priority", "argumentsComposer", "arguments","outputs"]
           }
         },
        "required": ["name","author","version","description","documentation","setup","requiredMemory","commands"]
        }
     }        
    ```  
-As an example,  please see the tools descriptors that we have included in our repository example, such as the [Velvet descriptor](https://github.com/ngspipes/Repository/blob/master/Velvet/Descriptor.json) and the [Trimommatic descriptor](https://github.com/ngspipes/Repository/blob/master/Trimmomatic/Descriptor.json) for [Velvet](https://www.ebi.ac.uk/~zerbino/velvet/) and [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) tools, respectively.  In our repository support library, each tool descriptor must be defined in a file named as `Descriptor.json`.
+As an example,  please see the tools descriptors that we have included in our repository example, such as the [Velvet descriptor](https://github.com/ngspipes/tools/blob/master/Velvet/Descriptor.json) and the [Trimommatic descriptor](https://github.com/ngspipes/tools/blob/master/Trimmomatic/Descriptor.json) for [Velvet](https://www.ebi.ac.uk/~zerbino/velvet/) and [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) tools, respectively.  In our repository support library, each tool descriptor must be defined in a file named as `Descriptor.json`.
 
-As defined on the previous JSON schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The _version_ property describes the version of the executable that is being considered by this descriptor. The _documentation_ property allows to add a collection of links that contains documentation about the tool. The _setup_ property contains all the __scripts__ that must be executed before executing any command within the tool. For instance, for executing the Trimmomatic tool, it must be previously installed the Java RunTime Environment. Thus, in the Trimmomatic descriptor, we include the following setup: 
+As defined on the previous JSON schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The _version_ property describes the version of the executable that is being considered by this descriptor. The _documentation_ property allows to add a collection of links that contains documentation about the tool. The _setup_ property contains all the __scripts__ that must be executed before executing any command within the tool. For instance, for executing the Trimmomatic tool, it must be previously installed the Java Runtime Environment. Thus, in the Trimmomatic descriptor, we include the following setup: 
 ```json 
  "setup" : [ "apt-get install -y default-jre" ]
 ```
 
 _commands_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool as only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
-For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_ , its _arguments_ and its _outputs_. The priority of each command within a tool is important to define execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` used files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly but which is needed. The _argumentsProcessor_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
+For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_ , its _arguments_ and its _outputs_. The priority of each command within a tool is important to define execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` used files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly but which is needed. The _argumentsComposer_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
 The _arguments_ and the _outputs_ are both arrays of JSON objects. 
 
-_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _type_, if it is _required_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _required_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
+_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _argumentType_, it  _isRequired_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _isRequired_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
 
 ```json
 {
 	"name" : "outputFile",
-	"type" : "file",
-        "required" : false,
+	"argumentType" : "file",
+        "isRequired" : false,
 	"description" : "Specifies the name of output file."
 },
 {
 	"name" : "inputFile",
-	"type" : "file",
-	"required" : false,
+	"argumentType" : "file",
+	"isRequired" : false,
 	"description" : "Specifies the path to the fastq input file."
 },
 ```
 
-_output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `type`, `description`,`input_name` and `value`. As an example, an taking into account the previous example of `trimmomatic`for SINGLE END data, the output is described in the tool description as:
+_output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `outputType`, `description`,`argumentName` and `value`. Notice that the name passed as an argument to a command is not the `name` that is necessary to specify as a JSON property of the `output` JSON object. The `name` property refers to the name of the JSON object, not to the name of the file that is produced by the execution of a given command.  Depending on the command, the name of the file that is produced by a given command can be set as an argument by the user or be a internal decision of the executing command. 
+Therefore,  the `independent` outputType is used when an output value is specified inside of command and isn't affected by any argument. An example of the output in descriptor file will be like:
+. In this case, the `value` property of the JSON `output` object is set with the name that is internally generated by the corresponding command.
+```json
+    {
+    "name" : "output",
+    "description" : "",
+    "type" : "independent",
+    "argumentName" : "",
+    "value" : "output.txt"
+    }
+```
+In the previous case, the  `argumentName` is the empty string since there is no argument to set the name of the produced output file.
+
+The `outputType` can also be `file_dependent` or `directory_dependent`.
+An `outputType` is `file_dependent` if  its value is specified in an argument and there is no specific directory that is created for keeping the generated output file. As an example, an taking into account the previous example of `trimmomatic`for SINGLE END data, the output is described in the tool description as:
 
 ```json
 {
-	"name" : "outputFile",
-	"description" : "",
-	"type" : "file_dependent",
-	"value" : "",
-	"input_name" : "outputFile"
+  "name" : "outputFile",
+  "description" : "",
+  "outputType" : "file_dependent",
+  "value" : "",
+  "argumentName" : "outputFile"
 },
 ```
+In this case, the `value` property is set to the empty string since the name of the output file is specified by the user.
+Moreover, the `argumentName` propery defines the name of the JSON object that corresponds to the JSON object that defined the argument used for speficied the output file name.
 
-As we can see in the example, this output is a 
-"file_dependent" since its value is specified in the argument outputFile.
-Thus, the `input name` is the name of the argument that is defined also in the json description. 
+
+ 
 
 There are other two types of outputs besides `file_dependent`, namely the `directory_dependent`and `independent`.
 `directory_dependent`is when an output value that is conditioned to an specified directory as an argument. As an example, consider the `velvet`tool, where the commands outputs are of this type because they will be write to a directory, specified in the argument `output_directory`:
@@ -162,17 +178,7 @@ An example of the output in descriptor file will be like:
     }
 ```
 
-The `independent`type is used when an output value is specified inside of command and isn't affected by any argument. An example of the output in descriptor file will be like:
 
-```json
-    {
-    "name" : "output",
-    "description" : "",
-    "type" : "independent",
-    "input_name" : "",
-    "value" : "output.txt"
-    }
-```
 
 
 
