@@ -151,7 +151,7 @@ An `outputType` is `file_dependent` if  its value is specified in an argument an
 },
 ```
 In this case, the `value` property is set to the empty string since the name of the output file is specified by the user.
-Moreover, the `argumentName` propery defines the name of the JSON object that corresponds to the JSON object that defined the argument used for speficied the output file name.
+Moreover, the `argumentName` property defines the name of the JSON object that corresponds to the JSON object that defines the argument used for the specified the output file name.
 
 
  
