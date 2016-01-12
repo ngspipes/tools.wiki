@@ -226,5 +226,5 @@ An example of the output in descriptor file will be like:
 
 ## <a name="head4"></a>4. Defining your own tool repository 
 ### 4.1. Using our support library
-### 4.2. Defining a support library
+
 
