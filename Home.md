@@ -156,8 +156,8 @@ Moreover, the `argumentName` propery defines the name of the JSON object that co
 
  
 
-There are other two types of outputs besides `file_dependent`, namely the `directory_dependent`and `independent`.
-`directory_dependent`is when an output value that is conditioned to an specified directory as an argument. As an example, consider the `velvet`tool, where the commands outputs are of this type because they will be write to a directory, specified in the argument `output_directory`:
+The other type of outputs is
+`directory_dependent`, which is used when an output value is added to a specified directory that is generated within the command execution. As an example, consider the `velvet` tool, where the commands outputs are of this type because they will be written to a directory, internally created by the tool, named as `output_directory` also  specified as an argument named as `output_directory`:
 
 ```json
     {
@@ -173,7 +173,7 @@ An example of the output in descriptor file will be like:
     "name" : "stats",
     "description" : "",
     "type" : "directory_dependent",
-    "input_name" : "output_directory",
+    "argumentName" : "output_directory",
     "value" : "stats.txt"
     }
 ```
