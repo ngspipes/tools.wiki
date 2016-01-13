@@ -189,24 +189,30 @@ An example of the output in descriptor file will be like:
 
 ##  <a name="head3"></a>3. Tool configurators
 
-### 3.1. List of tool configurators
+The repository must also include at least one configurator for each tool. A  _tool configurator_, is responsible for adding all the information needed to define the execution context for executing the tool and its respective commands. Each _tool configurator_  for each tool is given as a JSON file. Thus, for knowing all the available configurators for a specific tool, it exists, for each tool, a JSON file that lists all the JSON files that correspond to tool configurators for that tool. In our repository example and thus in our support implementation, these files appear at the root of of each tool diretory ( please, see the a [tool directory example](https://github.com/ngspipes/tools/tree/master/Blast)). 
+For instance, in `Blast` tool, it can be observed that there is only a tool configurator ( https://github.com/ngspipes/tools/blob/master/Blast/configurators.json), as the same is given as (https://github.com/ngspipes/tools/blob/master/Blast/DockerConfig.json).
+
+
+
+### 3.1. List of configurators of a tool
+For each tool, the list of the tool configurators that are available in a given repository are described in a JSON format in a file designed by `configurators.json`. The format of the file that list all the  is given by the following JSON schema:
 
 ```json
 "$schema": "http://json-schema.org/draft-04/schema#",
      "type": "object",
      "properties": {
-       "configuratorName": {
+       "configuratorFileName": {
           "type": "array",
           "items":{ "type": "string" }   
        },
-     "required": [ "configuratorName" ]
+     "required": [ "configuratorFileName" ]
      }
   }
 ```
 
-
-
 ### 3.2. Tool Configurators
+
+As depicted in the previous schema, the file `configurators.json` includes all the name of the files that corresponds to possible configurators for a given tool. Thus, for each filename included in `configurators.json` it exists a corresponding JSON file with the specific configuration. In our repository example and thus in our support implementation, the files for each specific configuration appears at the root of each tool directory ( please, see the a [tool directory example](https://github.com/ngspipes/tools/tree/master/Blast)). The format of this file is given by the following JSON schema:
 
 ```json
 {
@@ -223,6 +229,8 @@ An example of the output in descriptor file will be like:
   "required": [ "name","uri","setup" ]
 }
 ```
+Thus, a tool configuration is a JSON file with the following information: {\em  name} of the execution context; 
+{\em setup}, {\em i.e.}, the scripts that are necessary to execute to assure the existence of the execution context; and the {\em uri} where the tool is. Figure \ref{fig:05} describes an example where is tool is on a docker image (\citealp){Docker}) and thus is necessary to install docker in the execution context.
 
 ## <a name="head4"></a>4. Defining your own tool repository 
 ### 4.1. Using our support library
