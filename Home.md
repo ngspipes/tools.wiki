@@ -229,9 +229,19 @@ As depicted in the previous schema, the file `configurators.json` includes all t
   "required": [ "name","uri","setup" ]
 }
 ```
-Thus, a tool configuration is a JSON file with the following information: {\em  name} of the execution context; 
-{\em setup}, {\em i.e.}, the scripts that are necessary to execute to assure the existence of the execution context; and the {\em uri} where the tool is. Figure \ref{fig:05} describes an example where is tool is on a docker image (\citealp){Docker}) and thus is necessary to install docker in the execution context.
+Thus, a tool configuration is a JSON file with the following information: `name` of the execution context; 
+`setup}`, i.e., the scripts that are necessary to execute to assure the existence of the execution context; and the `uri` where the tool is. Next example describes that the tool is on a docker image and thus is necessary to install docker in the execution context.
+```json
+{
+	"name" : "Docker",
 
+	"uri" : "simonalpha/ncbi-blast-docker",
+
+	"setup" : [
+		"wget -qO- https://get.docker.com/ | sh"
+	]
+}
+```
 ## <a name="head4"></a>4. Defining your own tool repository 
 ### 4.1. Using our support library
 
