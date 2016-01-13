@@ -249,20 +249,16 @@ The simplest way to do this it to use an hierarchical directory system approach,
 For a different form of structuring data, it would probably be necessary to extend NGSPipes support library.
 
 ### 4.1 Using an hierarchical directory system approach
-In this section it will be described how to use  an hierarchical directory system approach for defining a new tool repository, locally and remotely. For the remote case, we will use github as an example. In both cases, it is necessary to create a directory for each tool.  The directory name will be seen as the tool name (the tool identifier on the repository) and is exactly the same that is used in the pipeline definition and in the file `tools.json`. 
-In the file `tools.json` there will a tool name for each available tool in the repository.
+In this section it will be described how to use  an hierarchical directory system approach for defining a new tool repository, locally and remotely. For the remote case, we will use github as an example. In both cases, it is necessary to create a directory for each tool.  The directory name will be seen as the tool name (the tool identifier on the repository) and is exactly the same name that is used in the pipeline definition and in the file `tools.json`. 
+In the file `tools.json` there will be a tool name for each available tool in the repository.
 
-Each tool directory keep all the information about that tool, namely its description, its logotype, its configurators and the file name of its configurators. As mentioned before, the tool descriptor, which includes all the metadata needed to describe a tool, is given in a JSON file. As a convention, each tool descriptor file name is `Descriptor.json`. With respect to the logo file it should be as png file. The logo file is optional. The file where is kept the file name of the configurators for a tool is also given as a JSON file, always designed as `configurators,.json`. For each file name specified in this file, there must exist the respective configurator JSON file.  
+Each tool directory keep all the information about that tool, namely its description, its logotype, its configurators and the file name of its configurators. As mentioned before, the tool descriptor, which includes all the metadata needed to describe a tool, is given in a JSON file. As a convention, each tool descriptor file name is `Descriptor.json`. With respect to the logo file it should be as png file. The logo file is optional. The file where is kept the file name of the configurators for a tool is also given as a JSON file, always designed as `configurators.json`. For each file name specified in this file, there must exist the respective configurator JSON file.  
 
-#### 4.1.1. Define a new repository locally
+#### <a name="head411"></a>4.1.1. Define a new repository locally
+
+For defining a new repository in our own computer we have first to create a directory that will be our tool repository (ex: named as `tools`). Then, add to `tools` directory the file `tools.json` and for each tool name that appears in this file, which identify a specific tool, create a new directory in `tools`. Each new created directory inside `tools` must have the corresponding name used in `tools.json` to identify the tool. Each tool directory must contain the data described in the beginning of section [4](#head4).
 
 ### 4.1.2. Define a new repository on github
+After log in in github, create a new repository (ex: named as `tools`). The endpoint of this new repository will the tool repository.
+ Then, after cloning your repository to your computer, it will appear a directory named as `tools`. Then, do the same steps of sub-section [4.1.1.](#head411). After that, synchronize the repository.
 
-
-
-
- For using or NGSPipes support library, it is necessary to use an hierarquical directory system approach.
-
-
-
-Since our support repository library is based on a hierarquical directory system, each endpoint (e.g., \href{https://github.com(ngspipes/repository}) includes for each tool a directory whose name is exacly the same used in the pipeline definition and a file with name \verb+tools.json+.  
