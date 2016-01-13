@@ -243,6 +243,26 @@ Thus, a tool configuration is a JSON file with the following information: `name`
 }
 ```
 ## <a name="head4"></a>4. Defining your own tool repository 
-### 4.1. Using our support library
+
+Each user can define its own tool repository, locally or remotely and use NGSPipes support library.
+The simplest way to do this it to use an hierarchical directory system approach, either locally or remotely.
+For a different form of structuring data, it would probably be necessary to extend NGSPipes support library.
+
+### 4.1 Using an hierarchical directory system approach
+In this section it will be described how to use  an hierarchical directory system approach for defining a new tool repository, locally and remotely. For the remote case, we will use github as an example. In both cases, it is necessary to create a directory for each tool.  The directory name will be seen as the tool name (the tool identifier on the repository) and is exactly the same that is used in the pipeline definition and in the file `tools.json`. 
+In the file `tools.json` there will a tool name for each available tool in the repository.
+
+Each tool directory keep all the information about that tool, namely its description, its logotype, its configurators and the file name of its configurators. As mentioned before, the tool descriptor, which includes all the metadata needed to describe a tool, is given in a JSON file. As a convention, each tool descriptor file name is `Descriptor.json`. With respect to the logo file it should be as png file. The logo file is optional. The file where is kept the file name of the configurators for a tool is also given as a JSON file, always designed as `configurators,.json`. For each file name specified in this file, there must exist the respective configurator JSON file.  
+
+#### 4.1.1. Define a new repository locally
+
+### 4.1.2. Define a new repository on github
 
 
+
+
+ For using or NGSPipes support library, it is necessary to use an hierarquical directory system approach.
+
+
+
+Since our support repository library is based on a hierarquical directory system, each endpoint (e.g., \href{https://github.com(ngspipes/repository}) includes for each tool a directory whose name is exacly the same used in the pipeline definition and a file with name \verb+tools.json+.  
