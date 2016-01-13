@@ -258,7 +258,7 @@ Each tool directory keep all the information about that tool, namely its descrip
 
 For defining a new repository in our own computer we have first to create a directory that will be our tool repository (ex: named as `tools`). Then, add to `tools` directory the file `tools.json` and for each tool name that appears in this file, which identify a specific tool, create a new directory in `tools`. Each new created directory inside `tools` must have the corresponding name used in `tools.json` to identify the tool. Each tool directory must contain the data described in the beginning of section [4](#head4).
 
-### 4.1.2. Define a new repository on github
+#### 4.1.2. Define a new repository on github
 After log in in github, create a new repository (ex: named as `tools`). The endpoint of this new repository will the tool repository.
  Then, after cloning your repository to your computer, it will appear a directory named as `tools`. Then, do the same steps of sub-section [4.1.1.](#head411). After that, synchronize the repository.
 
