@@ -239,7 +239,7 @@ Therefore, the description of `velvetg` command, within the descriptor of `velve
 {
    "name" : "-cov_cutoff",
     type" : "float",
-   "isRequired" : "false",
+   "isRequired" : " false ",
    "description" : "removal of low coverage nodes after tour bus or allow the system to infer it (default, no removal)"
 },
 ( ... continues in the file...)
@@ -262,7 +262,7 @@ And, since the output directory produces output files the produced output is `di
      "argumentName" : "output_directory",
      "value" : "PreGraph"
 },
-( ... continues in the file ... )
+( ... continues in the file...)
 ```
 The values of these arguments ( `velvetDir` and 5, respectively) will be set in the pipeline specification. For more information about the pipeline specification, please consult (https://github.com/ngspipes/dsl/wiki).
 
