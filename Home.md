@@ -239,7 +239,7 @@ Therefore, the description of `velvetg` command, within the descriptor of `velve
 },
 {
    "name" : "-cov_cutoff",
-    argumentType" : "float",
+   "argumentType" : "float",
    "isRequired" : "false"
    "description" : "removal"
 },
