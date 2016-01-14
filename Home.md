@@ -266,6 +266,25 @@ And, since the output directory produces output files the produced output is `di
 The values of these arguments ( `velvetDir` and 5, respectively) will be set in the pipeline specification. For more information about the pipeline specification, please consult (https://github.com/ngspipes/dsl/wiki).
 
 
+Another example refered in this documentation is the Trimmomatic tool. As we can see in the
+[Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf),
+For single-ended data, one input and one output file are specified. The required processing steps (trimming, cropping, adapter clipping etc.) are specified as additional arguments after the input/output files.
+Thus, it appears in description how to execute this command
+
+` java -jar <path to trimmomatic jar> SE [-threads <threads>] [-phred33 | -phred64] [-trimlog <logFile>] <input> <output> <step 1> ... `
+
+For paired-end data, two input files, and 4 output files are specified, 2 for the 'paired' output where both reads survived the processing, and 2 for corresponding 'unpaired' output where a read survived, but the partner read did not. Thus, it appears in the description how to executed this command in this version
+
+` java -jar <path to trimmomatic.jar> PE [-threads <threads] [-phred33 | -phred64] [-trimlog <logFile>] >] [-basein <inputBase> | <input 1> <input 2>] [-baseout <outputBase> | <unpaired output 1> <paired output 2> <unpaired output 2> <step 1> ... `
+
+Thus, considering the SINGLE END DATA, a possible execution in the command line could be like the following
+
+`java -jar local/trimmomatic/trimmomatic-0.33.jar SE -phred33 ERR406040.fastq ERR406040.filtered.fastq ILLUMINACLIP:local/trimmomatic/adapters/TruSeq3-SE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 `
+
+In this case the out
+
+
+
 ##  <a name="head3"></a>3. Tool configurators
 
 The repository must also include at least one configurator for each tool. A  _tool configurator_ is responsible for adding all the information needed to define the execution context for executing the tool and its respective commands. Each _tool configurator_  for each tool is given as a JSON file. Thus, for knowing all the available configurators for a specific tool, it exists, for each tool, a JSON file that lists all the JSON files that correspond to tool configurators for that tool. In our repository example and thus in our support implementation, these files appear at the root of of each tool directory ( please, see the a [tool directory example](https://github.com/ngspipes/tools/tree/master/Blast)). 
