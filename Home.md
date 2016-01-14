@@ -240,8 +240,8 @@ Therefore, the description of `velvetg` command, within the descriptor of `velve
 {
    "name" : "-cov_cutoff",
    "argumentType" : "float",
-   "isRequired" : "false"
-   "description" : "removal"
+   "isRequired" : "false",
+   "description" : "remove coverage nodes AFTER tour bus or allow the system to infer it (default no removal)"
 },
 ( ... continues in the file...)
 }
