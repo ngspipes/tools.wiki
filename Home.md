@@ -281,7 +281,36 @@ Thus, considering the SINGLE END DATA, a possible execution in the command line 
 
 `java -jar local/trimmomatic/trimmomatic-0.33.jar SE -phred33 ERR406040.fastq ERR406040.filtered.fastq ILLUMINACLIP:local/trimmomatic/adapters/TruSeq3-SE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 `
 
-In this case the out
+In this case the input file is `ERR406040.fastq` and the output file is ERR406040.filtered.fastq. Thus, in the Trimmomatic tool description, we have included as arguments the following:
+
+```json
+{
+  "name" : "inputFile",
+  "argumentType" : "file",
+  "isRequired" : false,
+  "description" : "Specifies the path to the fastq input file."
+  },
+{
+  "name" : "outputFile",
+  "argumentType" : "file",
+  "isRequired" : false,
+  "description" : "Specifies the name of output file."
+},
+{
+  "name" : "paired input 1",
+  "argumentType" : "file",
+  "isRequired" : false,
+  "description" : "Specifies the path to the input file 1 of paired mode."
+},
+{
+ "name" : "paired input 2",
+ "argumentType" : "file",
+ "isRequired" : false,
+ "description" : "Specifies the path to the input file 2 of paired mode."
+},				
+```
+
+As mentioned before, in the arguments and outputs descriptions, we have t
 
 
 
