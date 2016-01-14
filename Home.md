@@ -146,13 +146,13 @@ _arguments_ is an array of JSON objects that describes each argument of a specif
 {
 	"name" : "outputFile",
 	"argumentType" : "file",
-        "isRequired" : false,
+        "isRequired" : "false",
 	"description" : "Specifies the name of output file."
 },
 {
 	"name" : "inputFile",
 	"argumentType" : "file",
-	"isRequired" : false,
+	"isRequired" : "false",
 	"description" : "Specifies the path to the fastq input file."
 },
 ```
