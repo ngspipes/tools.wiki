@@ -202,7 +202,7 @@ Therefore, since the output directory is a command argument, we have to specify 
 ```json
     {
     "name" : "output_directory",
-    "type" : "directory",
+    "outputType" : "directory",
     "required" : "true",
     "description" : "Directory where will be output files"
     }
@@ -213,7 +213,7 @@ And thus, an example of the output descriptor in the descriptor file, correspond
     {
     "name" : "stats",
     "description" : "",
-    "type" : "directory_dependent",
+    "argumentType" : "directory_dependent",
     "argumentName" : "output_directory",
     "value" : "stats.txt"
     }
@@ -232,16 +232,16 @@ Therefore, the description of `velvetg` command, within the descriptor of `velve
 "arguments" : [
   {
     "name" : "output_directory",
-    "type" : "directory",
-    "required" : "true",
+    "argumentType" : "directory",
+    "isRequired" : "true",
     "description" : "Directory where will be output files"
 },
 {
    "name" : "-cov_cutoff",
     type" : "float",
-   "required" : "false",
-   "description" : "removal of low coverage nodes AFTER tour bus or allow the system to infer it (default: no removal)"
-				},
+   "isRequired" : "false",
+   "description" : "removal of low coverage nodes after tour bus or allow the system to infer it (default, no removal)"
+},
 ( ... continues in the file...)
 ```
 And, since the output directory produces output files the produced output is `directory_dependent` as we can see in sub_Section [2.3](#head23), the  the JSON object for defining the outputs of `velvetg` command starts with
@@ -251,18 +251,18 @@ And, since the output directory produces output files the produced output is `di
   {
     "name" : "stats",
     "description" : "", 
-     "type" : "directory_dependent",
+     "outputType" : "directory_dependent",
      "argumentName" : "output_directory",
      "value" : "stats.txt"
    },
    {
     "name" : "preGraph",
      "description" : "",
-     "type" : "directory_dependent",
+     "outputType" : "directory_dependent",
      "argumentName" : "output_directory",
      "value" : "PreGraph"
 },
-( ... continues in the file...)
+( ... continues in the file ... )
 ```
 The values of these arguments ( `velvetDir` and 5, respectively) will be set in the pipeline specification. For more information about the pipeline specification, please consult (https://github.com/ngspipes/dsl/wiki).
 
