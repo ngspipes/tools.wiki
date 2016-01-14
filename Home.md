@@ -287,30 +287,30 @@ In this case the input file is `ERR406040.fastq` and the output file is ERR40604
 {
   "name" : "inputFile",
   "argumentType" : "file",
-  "isRequired" : false,
+  "isRequired" : "false",
   "description" : "Specifies the path to the fastq input file."
   },
 {
   "name" : "outputFile",
   "argumentType" : "file",
-  "isRequired" : false,
+  "isRequired" : "false",
   "description" : "Specifies the name of output file."
 },
 {
   "name" : "paired input 1",
   "argumentType" : "file",
-  "isRequired" : false,
+  "isRequired" : "false",
   "description" : "Specifies the path to the input file 1 of paired mode."
 },
 {
  "name" : "paired input 2",
  "argumentType" : "file",
- "isRequired" : false,
+ "isRequired" : "false",
  "description" : "Specifies the path to the input file 2 of paired mode."
 },				
 ```
-
-As mentioned before, in the arguments and outputs descriptions, we have t
+In the case of Trimmomatic tool, since  both arguments `inputFile` and `outputFile` are only required in the SINGLE END data, their property `isRequired` was set to false.  
+As mentioned before, in the arguments and outputs descriptions, the values to be set to the arguments are done in the pipeline specification, as can be seen in the example in https://github.com/ngspipes/dsl/wiki .
 
 
 
