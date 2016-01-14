@@ -159,8 +159,8 @@ Moreover, the `argumentName` property defines the name of the JSON object that c
  
 
 The other type of output is
-`directory_dependent`, which is used when an output value is added to a specified directory that is generated within the command execution. As an example, consider the `velvet` tool, where the commands outputs are of this type because they will be written to a directory, internally created by the tool, when the argument  `output_directory` is specified for execution.
-Therefore, since `output_directory` is a command argument, we have to specific in the tool descriptor a corresponding argument description, such as 
+`directory_dependent`, which is used when an output value is added to a specified directory that is generated within the command execution. As an example, consider the `velvet` tool, where the commands outputs are of this type because they will be written to a directory, the first argument of velvet, when executing the tool.
+Therefore, since the output directory is a command argument, we have to specify in the tool descriptor a corresponding argument description, such as 
 
 ```json
     {
@@ -170,7 +170,7 @@ Therefore, since `output_directory` is a command argument, we have to specific i
     "description" : "Directory where will be output files"
     }
 ```
-And thus, an example of the output in descriptor file corresponding to the previous argument will be like:
+And thus, an example of the output descriptor in the descriptor file, corresponding to the previous argument will be like:
 ```json
     {
     "name" : "stats",
