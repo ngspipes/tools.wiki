@@ -168,7 +168,7 @@ In this case, the `value` property of the JSON `output` object is set with the n
     {
     "name" : "output",
     "description" : "",
-    "type" : "independent",
+    "outputType" : "independent",
     "argumentName" : "",
     "value" : "output.txt"
     }
@@ -229,6 +229,7 @@ As we can see in the [Velvet tool manual](https://www.ebi.ac.uk/~zerbino/velvet/
 Therefore, the description of `velvetg` command, within the descriptor of `velvet` tool, must include two arguments description, namely, one for the directory argument and other for the option `_cov_cutoff`. As we can observe in `velvet` descriptor file (https://github.com/ngspipes/tools/blob/master/Velvet/Descriptor.json), the JSON object for defining the arguments of `velvetg` command starts with
 
 ```json
+{
 "arguments" : [
   {
     "name" : "output_directory",
@@ -238,11 +239,12 @@ Therefore, the description of `velvetg` command, within the descriptor of `velve
 },
 {
    "name" : "-cov_cutoff",
-    type" : "float",
-   "isRequired" : " false ",
-   "description" : "removal of low coverage nodes after tour bus or allow the system to infer it (default, no removal)"
+    argumentType" : "float",
+   "isRequired" : "false"
+   "description" : "removal"
 },
 ( ... continues in the file...)
+}
 ```
 And, since the output directory produces output files the produced output is `directory_dependent` as we can see in sub_Section [2.3](#head23), the  the JSON object for defining the outputs of `velvetg` command starts with
 
