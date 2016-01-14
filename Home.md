@@ -11,22 +11,20 @@ For defining the _tool descriptors_ and _configurators_, we have defined JSON sc
 
 ## Index
 
-1. Step 1
-2. Step 2
-3. Step 3
-   1. Step 3.1
-   2. Step 3.2
-   3. Step 3.3
-
 1. [Tools names](#head1)
 2. [Tool descriptors](#head2)
-''1. [Command descriptions] (#head21)
-''2. [Argument descriptions] (#head22)
-''3. [Output descriptions] (#head23)
-''4. [Examples of the mapping of arguments and output descriptions to command parameters](#head24)
+
+  2.1. [Command descriptions] (#head21)
+
+  2.2. [Argument descriptions] (#head22)
+
+  2.3. [Output descriptions] (#head23)
+
+  2.4. [Examples of the mapping of arguments and output descriptions to command parameters](#head24)
 3. [Tool configurators](#head3)
-3.1. [List of configurators of a tool] (#head31)
-3.2. [Tool configurator](#head32)
+
+  3.1. [List of configurators of a tool] (#head31)
+  3.2. [Tool configurator](#head32)
 4. [Defining your own tool repository](#head4)
 4.1. [Using an hierarquical directory system approach](#head41)
 4.1.1 [Define a new repository locally](#head411)
