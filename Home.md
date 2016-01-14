@@ -21,14 +21,20 @@ For defining the _tool descriptors_ and _configurators_, we have defined JSON sc
   2.3. [Output descriptions] (#head23)
 
   2.4. [Examples of the mapping of arguments and output descriptions to command parameters](#head24)
+
 3. [Tool configurators](#head3)
 
   3.1. [List of configurators of a tool] (#head31)
+  
   3.2. [Tool configurator](#head32)
+
 4. [Defining your own tool repository](#head4)
-4.1. [Using an hierarquical directory system approach](#head41)
-4.1.1 [Define a new repository locally](#head411)
-4.1.2 [Define a new repository on github](#head412)
+
+  4.1. [Using an hierarquical directory system approach](#head41)
+
+    4.1.1 [Define a new repository locally](#head411)
+
+    4.1.2 [Define a new repository on github](#head412)
 
 ##  <a name="head1"></a>1. Tool names
 The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a JSON format in a file designed by `tools.json`. 
@@ -216,7 +222,49 @@ Notice that the file name `stats.txt` is not passed as an argument to velveth no
 
 ###  <a name="head24"></a>2.4. Examples of the mapping of the arguments and output descriptions to command parameters.
 
-As we can see in the Velvet tool manual, a simple execution of the `velvet`
+As we can see in the [Velvet tool manual](https://www.ebi.ac.uk/~zerbino/velvet/Manual.pdf), a simple execution of the `velvetg` command in the command line (without the NGSPipes System) after producing the executable with the make command is:
+
+` ./velvetg velvetDir -cov_cutoff 5`
+
+Therefore, the description of `velvetg` command, within the descriptor of `velvet` tool, must include two arguments description, namely, one for the directory argument and other for the option `_cov_cutoff`. As we can observe in `velvet` descriptor file (https://github.com/ngspipes/tools/blob/master/Velvet/Descriptor.json), the JSON object for defining the arguments of `velvetg` command starts with
+
+```json
+"arguments" : [
+  {
+    "name" : "output_directory",
+    "type" : "directory",
+    "required" : "true",
+    "description" : "Directory where will be output files"
+},
+{
+   "name" : "-cov_cutoff",
+    type" : "float",
+   "required" : "false",
+   "description" : "removal of low coverage nodes AFTER tour bus or allow the system to infer it (default: no removal)"
+				},
+( ... continues in the file...)
+```
+And, since the output directory produces output files the produced output is `directory_dependent` as we can see in sub_Section [2.3](#head23), the  the JSON object for defining the outputs of `velvetg` command starts with
+
+```json
+"outputs" : [
+  {
+    "name" : "stats",
+    "description" : "", 
+     "type" : "directory_dependent",
+     "argumentName" : "output_directory",
+     "value" : "stats.txt"
+   },
+   {
+    "name" : "preGraph",
+     "description" : "",
+     "type" : "directory_dependent",
+     "argumentName" : "output_directory",
+     "value" : "PreGraph"
+},
+( ... continues in the file...)
+```
+The values of these arguments ( `velvetDir` and 5, respectively) will be set in the pipeline specification. For more information about the pipeline specification, please consult (https://github.com/ngspipes/dsl/wiki).
 
 
 ##  <a name="head3"></a>3. Tool configurators
