@@ -309,8 +309,48 @@ In this case the input file is `ERR406040.fastq` and the output file is ERR40604
  "description" : "Specifies the path to the input file 2 of paired mode."
 },				
 ```
-In the case of Trimmomatic tool, since  both arguments `inputFile` and `outputFile` are only required in the SINGLE END data, their property `isRequired` was set to false.  
-As mentioned before, in the arguments and outputs descriptions, the values to be set to the arguments are done in the pipeline specification, as can be seen in the example in https://github.com/ngspipes/dsl/wiki .
+In the case of Trimmomatic tool, since  both arguments `inputFile` and `outputFile` are only required in the SINGLE END data, their property `isRequired` was set to false.
+
+With respect to the outputs, the Trimmomatic tool description has the following:
+```json
+{
+  "name" : "outputFile",
+  "description" : "",
+  "argumentType" : "file_dependent",
+  "value" : "",
+  "argumentName" : "outputFile"
+},
+{
+  "name" : "paired output 1",
+  "description" : "",
+  "argumentType" : "file_dependent",
+  "value" : "",
+  "argumentName" : "paired output 1"
+},
+{
+  "name" : "unpaired output 1",
+  "description" : "",
+  "argumentType" : "file_dependent",
+  "value" : "",
+  "argumentName" : "unpaired output 1"
+ },
+{
+  "name" : "paired output 2",
+  "description" : "",
+  "argumentType" : "file_dependent",
+  "value" : "",
+  "argumentName" : "paired output 2"
+},
+{
+"name" : "unpaired output 2",
+"description" : "",
+"argumentType" : "file_dependent",
+"value" : "",
+"argumentName" : "unpaired output 2"
+}
+```
+  
+As mentioned before, in the arguments and outputs descriptions, the values to be set to the arguments are done in the pipeline specification, as can be seen in the example in https://github.com/ngspipes/dsl/wiki. Notice that the Trimmomativ outputs are all `file_dependent` which means that its value is also an argument and thus is set by the user in the pipeline specification.
 
 
 
