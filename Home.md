@@ -142,17 +142,17 @@ The _arguments_ and the _outputs_ are both arrays of JSON objects.
 
 _arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _argumentType_, if it is _isRequired_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _isRequired_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
 
-```json
+```xml
 {
 	"name" : "outputFile",
 	"argumentType" : "file",
-        "isRequired" : false,
+        "isRequired" : "false",
 	"description" : "Specifies the name of output file."
 },
 {
 	"name" : "inputFile",
 	"argumentType" : "file",
-	"isRequired" : false,
+	"isRequired" : "false",
 	"description" : "Specifies the path to the fastq input file."
 },
 ```
