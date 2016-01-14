@@ -11,6 +11,13 @@ For defining the _tool descriptors_ and _configurators_, we have defined JSON sc
 
 ## Index
 
+1. Step 1
+2. Step 2
+3. Step 3
+   1. Step 3.1
+   2. Step 3.2
+   3. Step 3.3
+
 1. [Tools names](#head1)
 2. [Tool descriptors](#head2)
 ''1. [Command descriptions] (#head21)
