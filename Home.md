@@ -9,6 +9,21 @@ The _NGSPipes repository_ is a component of NGSPipes system that contains all th
 
 For defining the _tool descriptors_ and _configurators_, we have defined JSON schemas, which will be presented in Sections [2](#head2) and [3](#head3), respectively.
 
+## Index
+1. [Tools names](#head1)
+2. [Tool descriptors](#head2)
+2.1. [Command descriptions] (#head21)
+2.2. [Argument descriptions] (#head22)
+2.3. [Output descriptions] (#head23)
+2.4. [Examples of the mapping of arguments and output descriptions to command parameters](#head24)
+3. [Tool configurators](#head3)
+3.1. [List of configurators of a tool] (#head31)
+3.2. [Tool configurator](#head32)
+4. [Defining your own tool repository](#head4)
+4.1. [Using an hierarquical directory system approach](#head41)
+4.1.1 [Define a new repository locally](#head411)
+4.1.2 [Define a new repository on github](#head412)
+
 ##  <a name="head1"></a>1. Tool names
 The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a JSON format in a file designed by `tools.json`. 
 In NGSPipes repository example this file appears at the root of the repository ( please, see the [tool's repository](https://github.com/ngspipes/tools)). Moreover, the presented repository structure is one of the possible structures that is supported by the repository library used in the system. The format of the `tools.json` file is given by the following JSON schema:
@@ -103,10 +118,15 @@ As defined on the previous JSON schema, a tool description must include its _nam
 ```json 
  "setup" : [ "apt-get install -y default-jre" ]
 ```
+###  <a name="head21"></a>2.1. Command descriptions
+
 
 _commands_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool has only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
 For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_, its _arguments_, the _argumentComposer_ and its _outputs_. The _priority_ of each command within a tool is important for defining execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` uses files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly, but which is needed. The _argumentsComposer_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
 The _arguments_ and the _outputs_ are both arrays of JSON objects. 
+
+
+###  <a name="head22"></a>2.2. Argument descriptions
 
 _arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _argumentType_, if it is _isRequired_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _isRequired_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
 
@@ -125,6 +145,9 @@ _arguments_ is an array of JSON objects that describes each argument of a specif
 },
 ```
 Both of the previous examples have the `isRequired` property set to false since for non  SINGLE END data, trimmomatic execution uses pairs of input and output files, which are described in the tool descriptor by other arguments.
+
+###  <a name="head21"></a>2.2. Argument descriptions
+
 
 _output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `outputType`, `description`,`argumentName` and `value`. Notice that the name passed as an argument to a command is not the `name` that is necessary to specify as a JSON property of the `output` JSON object. The `name` property refers to the name of the JSON object, not to the name of the file that is produced by the execution of a given command.  Depending on the command, the name of the file that is produced by a given command can be set as an argument by the user or be a internal decision of the executing command. 
 Therefore,  the `independent` outputType is used when an output value is specified inside of command and isn't affected by any argument. 
@@ -172,6 +195,7 @@ Therefore, since the output directory is a command argument, we have to specify 
     "description" : "Directory where will be output files"
     }
 ```
+
 And thus, an example of the output descriptor in the descriptor file, corresponding to the previous argument will be like:
 ```json
     {
@@ -182,14 +206,11 @@ And thus, an example of the output descriptor in the descriptor file, correspond
     "value" : "stats.txt"
     }
 ```
-Notce that the file name `stats.txt` is not passed as an argument to velveth nor to velvetg. Instead, it is generated internally and is stored in the output directory whose name was passed as an argument.
+Notice that the file name `stats.txt` is not passed as an argument to velveth nor to velvetg. Instead, it is generated internally and is stored in the output directory whose name was passed as an argument.
 
+###  <a name="head24"></a>2.4. Examples of the mapping of the arguments and output descriptions to command parameters.
 
-
-
-
-
-
+As we can see in the Velvet tool manual, a simple execution of the `velvet`
 
 
 ##  <a name="head3"></a>3. Tool configurators
@@ -198,8 +219,7 @@ The repository must also include at least one configurator for each tool. A  _to
 For instance, in `Blast` tool, it can be observed that there is only a tool configurator ( https://github.com/ngspipes/tools/blob/master/Blast/configurators.json), and the same is given as (https://github.com/ngspipes/tools/blob/master/Blast/DockerConfig.json).
 
 
-
-### 3.1. List of configurators of a tool
+###  <a name="head31"></a> 3.1. List of configurators of a tool
 For each tool, the list of the tool configurators that are available in a given repository are described in a JSON format in a file designed by `configurators.json`. The format of the file that lists all the tool configurators files  is given by the following JSON schema:
 
 ```json
@@ -214,8 +234,7 @@ For each tool, the list of the tool configurators that are available in a given 
      }
   }
 ```
-
-### 3.2. Tool Configurators
+###  <a name="head32"></a> 3.2. Tool Configurators
 
 As depicted in the previous schema, the file `configurators.json` includes all the name of the files that corresponds to possible configurators for a given tool. Thus, for each file name included in `configurators.json` it exists a corresponding JSON file with the specific configuration. In our repository example and thus in our support implementation, the files for each specific configuration appears at the root of each tool directory ( please, see the a [tool directory example](https://github.com/ngspipes/tools/tree/master/Blast)). The format of this file is given by the following JSON schema:
 
@@ -253,7 +272,7 @@ Each user can define its own tool repository, locally or remotely and use NGSPip
 The simplest way to do this it to use an hierarchical directory system approach, either locally or remotely.
 For a different form of structuring data, it would probably be necessary to extend NGSPipes support library.
 
-### 4.1 Using an hierarchical directory system approach
+###  <a name="head41"></a> 4.1 Using an hierarchical directory system approach
 In this section it will be described how to use  an hierarchical directory system approach for defining a new tool repository, locally and remotely. For the remote case, we will use github as an example. In both cases, it is necessary to create a directory for each tool.  The directory name will be seen as the tool name (the tool identifier on the repository) and is exactly the same name that is used in the pipeline definition and in the file `tools.json`. 
 In the file `tools.json` there will be a tool name for each available tool in the repository.
 
@@ -263,7 +282,7 @@ Each tool directory keep all the information about that tool, namely its descrip
 
 For defining a new repository in our own computer we have first to create a directory that will be our tool repository (ex: named as `tools`). Then, add to `tools` directory the file `tools.json` and for each tool name that appears in this file, which identify a specific tool, create a new directory in `tools`. Each new created directory inside `tools` must have the corresponding name used in `tools.json` to identify the tool. Each tool directory must contain the data described in the beginning of section [4](#head4).
 
-#### 4.1.2. Define a new repository on github
+####  <a name="head422"></a> 4.1.2. Define a new repository on github
 After log-in in github, create a new repository (ex: named as `tools`). The endpoint of this new repository will the tool repository.
  Then, after cloning your repository to your computer, it will appear a directory named as `tools`. Then, do the same steps of sub-section [4.1.1.](#head411). After that, synchronize the repository.
 
