@@ -13,7 +13,6 @@ For defining the _tool descriptors_ and _configurators_, we have defined JSON sc
 
 1. [Tools names](#head1)
 2. [Tool descriptors](#head2)
-
 2.1. [Command descriptions] (#head21)
 2.2. [Argument descriptions] (#head22)
 2.3. [Output descriptions] (#head23)
