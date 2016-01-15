@@ -137,7 +137,7 @@ As defined on the previous JSON schema, a tool description must include its _nam
 
 _commands_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool has only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
 For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_, its _arguments_, the _argumentComposer_ and its _outputs_. The _priority_ of each command within a tool is important for defining execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` uses files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly, but which is needed. The _argumentsComposer_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
-The _arguments_ and the _outputs_ are both arrays of JSON objects. 
+The _arguments_ and the _outputs_ are both arrays of JSON objects. The many argumentComposer types supported by the NGSPipes repository support library are detailed in sub-section [2.1.3](#head213).
 
 
 ####  <a name="head211"></a>2.1.1. Argument descriptions
@@ -223,7 +223,26 @@ And thus, an example of the output descriptor in the descriptor file, correspond
 Notice that the file name `stats.txt` is not passed as an argument to velveth nor to velvetg. Instead, it is generated internally and is stored in the output directory whose name was passed as an argument.
 
 
-####  <a name="head213"></a>2.1.3. Arguments Composer
+####  <a name="head213"></a>2.1.3. ArgumentsComposer
+
+In this subsection is listed all the argumentsComposer that are already included in our repository support library.
+The existing argumentsComposer are (name of the argumentComposer-> [corresponding format]):
+
+1. dummy -> []
+2. valuesSeparatedBySpace ->  [value value value]
+3. nameValuesSeparatedByEqual -> [name=value name=value name=value]
+4. nameValuesSeparatedByColon -> [name:value name:value name:value]
+5. nameValuesSeparatedByHyphen -> [name-value name-value name-value]
+6. nameValuesSeparatedBySpace ->  [name value name value name value]
+7. valuesSeparatedByColon -> [value:value:value]
+8. valuesSeparatedByVerticalBar -> [value|value|value]
+9. valuesSeparatedByHyphen -> [value-value-value]
+10. valuesSeparatedBySlash -> [value/value/value]
+11. valuesSeparatedByComma -> [value,value,value]
+12. trimmomatic -> [TRIMMOMATIC STYLE ArgCategory:arg:arg:arg]
+11. velvetG -> [VELVETG STYLE all arguments has format [name value] except output_directory that has format [value]]
+
+
 
 
 
@@ -357,7 +376,7 @@ With respect to the outputs, the Trimmomatic tool description has the following:
 }
 ```
   
-As mentioned before, in the arguments and outputs descriptions, the values to be set to the arguments are done in the pipeline specification, as can be seen in the example in https://github.com/ngspipes/dsl/wiki. Notice that the Trimmomativ outputs are all `file_dependent` which means that its value is also an argument and thus is set by the user in the pipeline specification.
+As mentioned before, in the arguments and outputs descriptions, the values to be set to the arguments are done in the pipeline specification, as can be seen in the example in https://github.com/ngspipes/dsl/wiki. Notice that the Trimmomatic outputs are all `file_dependent` which means that its value is also an argument and thus is set by the user in the pipeline specification.
 
 
 
