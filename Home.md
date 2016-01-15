@@ -158,7 +158,7 @@ _arguments_ is an array of JSON objects that describes each argument of a specif
 ```
 Both of the previous examples have the `isRequired` property set to false since for non  SINGLE END data, trimmomatic execution uses pairs of input and output files, which are described in the tool descriptor by other arguments.
 
-###  <a name="head21"></a>2.2. Argument descriptions
+###  <a name="head21"></a>2.2. Output descriptions
 
 
 _output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `outputType`, `description`,`argumentName` and `value`. Notice that the name passed as an argument to a command is not the `name` that is necessary to specify as a JSON property of the `output` JSON object. The `name` property refers to the name of the JSON object, not to the name of the file that is produced by the execution of a given command.  Depending on the command, the name of the file that is produced by a given command can be set as an argument by the user or be a internal decision of the executing command. 
