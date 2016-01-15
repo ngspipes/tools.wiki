@@ -16,11 +16,13 @@ For defining the _tool descriptors_ and _configurators_, we have defined JSON sc
 
   2.1. [Command descriptions] (#head21)
 
-  2.2. [Argument descriptions] (#head22)
+  2.1.1. [Argument descriptions] (#head211)
 
-  2.3. [Output descriptions] (#head23)
+  2.1.2. [Output descriptions] (#head212)
 
-  2.4. [Examples of the mapping of arguments and output descriptions to command parameters](#head24)
+  2.1.3. [ArgumentsComposer] (#head213)
+
+  2.2. [Examples of the mapping of arguments and output descriptions to command parameters](#head22)
 
 3. [Tool configurators](#head3)
 
@@ -138,7 +140,7 @@ For each _command_ in the array _commands_ it must exist its _name_, the _comman
 The _arguments_ and the _outputs_ are both arrays of JSON objects. 
 
 
-###  <a name="head22"></a>2.2. Argument descriptions
+####  <a name="head211"></a>2.1.1. Argument descriptions
 
 _arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _argumentType_, if it is _isRequired_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _isRequired_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
 
@@ -158,7 +160,7 @@ _arguments_ is an array of JSON objects that describes each argument of a specif
 ```
 Both of the previous examples have the `isRequired` property set to false since for non  SINGLE END data, trimmomatic execution uses pairs of input and output files, which are described in the tool descriptor by other arguments.
 
-###  <a name="head21"></a>2.2. Output descriptions
+####  <a name="head212"></a>2.1.2. Output descriptions
 
 
 _output_ is an array of JSON objects that describes the outputs of each command. For each output is required to define its `name`, `outputType`, `description`,`argument_name` and `value`. Notice that the name passed as an argument to a command is not the `name` that is necessary to specify as a JSON property of the `output` JSON object. The `name` property refers to the name of the JSON object, not to the name of the file that is produced by the execution of a given command.  Depending on the command, the name of the file that is produced by a given command can be set as an argument by the user or be a internal decision of the executing command. 
@@ -220,7 +222,12 @@ And thus, an example of the output descriptor in the descriptor file, correspond
 ```
 Notice that the file name `stats.txt` is not passed as an argument to velveth nor to velvetg. Instead, it is generated internally and is stored in the output directory whose name was passed as an argument.
 
-###  <a name="head24"></a>2.4. Examples of the mapping of the arguments and output descriptions to command parameters.
+
+####  <a name="head213"></a>2.1.3. Arguments Composer
+
+
+
+###  <a name="head22"></a>2.2. Examples of the mapping of the arguments and output descriptions to command parameters.
 
 As we can see in the [Velvet tool manual](https://www.ebi.ac.uk/~zerbino/velvet/Manual.pdf), a simple execution of the `velvetg` command in the command line (without the NGSPipes System) after producing the executable with the make command is:
 
@@ -244,7 +251,7 @@ Therefore, the description of `velvetg` command, within the descriptor of `velve
    "description" : "remove coverage nodes AFTER tour bus or allow the system to infer it (default no removal)"
 },
 ```
-And, since the output directory produces output files the produced output is `directory_dependent` as we can see in sub_Section [2.3](#head23), the  the JSON object for defining the outputs of `velvetg` command starts with
+And, since the output directory produces output files the produced output is `directory_dependent` as we can see in sub_Section [2.1.2](#head212), the  the JSON object for defining the outputs of `velvetg` command starts with
 
 ```json
 "outputs" : [
@@ -351,6 +358,8 @@ With respect to the outputs, the Trimmomatic tool description has the following:
 ```
   
 As mentioned before, in the arguments and outputs descriptions, the values to be set to the arguments are done in the pipeline specification, as can be seen in the example in https://github.com/ngspipes/dsl/wiki. Notice that the Trimmomativ outputs are all `file_dependent` which means that its value is also an argument and thus is set by the user in the pipeline specification.
+
+
 
 
 
