@@ -367,11 +367,11 @@ For each tool, the list of the tool configurators that are available in a given 
 "$schema": "http://json-schema.org/draft-04/schema#",
      "type": "object",
      "properties": {
-       "configuratorFileName": {
+       "configuratorsFileName": {
           "type": "array",
           "items":{ "type": "string" }   
        },
-     "required": [ "configuratorFileName" ]
+     "required": [ "configuratorsFileName" ]
      }
   }
 ```
