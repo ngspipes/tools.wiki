@@ -7,7 +7,7 @@ The _NGSPipes repository_ is a component of NGSPipes system that contains all th
 * a list of _configurators_ of a given tool;
 * a list of the names of the configurators available for a given tool.
 
-For defining the _tool descriptors_ and _configurators_, we have defined JSON schemas, which will be presented in Sections [2](#head2) and [3](#head3), respectively. For specify all the tools that are available in the repository we have also defined a JSON schema, which is presented in Section [1](#head1)-
+For defining the _tool descriptors_ and _configurators_, we have defined JSON schemas, which will be presented in Sections [2](#head2) and [3](#head3), respectively. For specify all the tools that are available in the repository we have also defined a JSON schema, which is presented in Section [1](#head1).
 
 ## Index
 
@@ -39,8 +39,8 @@ For defining the _tool descriptors_ and _configurators_, we have defined JSON sc
     4.1.2 [Define a new repository on github](#head412)
 
 ##  <a name="head1"></a>1. Tool names
-The repository is composed by a list of tools. All the tools names that are available in a given repository, is described in a JSON format in a file designed by `tools.json`. 
-In NGSPipes repository example this file appears at the root of the repository ( please, see the [tool's repository](https://github.com/ngspipes/tools)). Moreover, the presented repository structure is one of the possible structures that is supported by the repository library used in the system. The format of the `tools.json` file is given by the following JSON schema:
+The repository is composed by a list of tools. All the tools names that are available in a given repository, are described  in a file with a `JSON` format designed by `tools.json`. 
+In NGSPipes repository example this file appears at the root of the repository ( please, see the [tool's repository](https://github.com/ngspipes/tools)). Moreover, the presented repository structure is one of the possible structures that is supported by the repository support library used in the NGSPIpes framework. The format of the `tools.json` file is given by the following JSON schema:
 
 
 ```javascript
@@ -60,7 +60,7 @@ In NGSPipes repository example this file appears at the root of the repository (
 
 ##  <a name="head2"></a>2. Tool descriptors
 
-To each available tool in our system, we have a _tool descriptor_, _i.e._, a JSON file responsible for supplying all the information needed about the tool, such as the memory needed to execute it, the commands and the arguments of each command.
+To each available tool in our framework, we have a _tool descriptor_, _i.e._, a JSON file responsible for supplying all the information needed about the tool, such as the memory needed to execute it, the commands and the arguments of each command.
 The format of this file is given by the following JSON schema: 
 
 ```json
@@ -126,9 +126,9 @@ The format of this file is given by the following JSON schema:
        }
     }        
    ```  
-As an example,  please see the tools descriptors that we have included in our tool's repository example, such as the [Velvet descriptor](https://github.com/ngspipes/tools/blob/master/Velvet/Descriptor.json) and the [Trimommatic descriptor](https://github.com/ngspipes/tools/blob/master/Trimmomatic/Descriptor.json) for [Velvet](https://www.ebi.ac.uk/~zerbino/velvet/) and [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) tools, respectively.  In our repository support library, each tool descriptor must be defined in a file named as `Descriptor.json`.
+As an example,  please see the tools descriptors that we have included in our tools' repository example, such as the [Velvet descriptor](https://github.com/ngspipes/tools/blob/master/Velvet/Descriptor.json) and the [Trimommatic descriptor](https://github.com/ngspipes/tools/blob/master/Trimmomatic/Descriptor.json) for [Velvet](https://www.ebi.ac.uk/~zerbino/velvet/) and [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) tools, respectively.  In our repository support library, each tool descriptor must be defined in a file named as `Descriptor.json`.
 
-As defined on the previous JSON schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The _version_ property describes the version of the executable that is being considered by this descriptor. The _documentation_ property allows to add a collection of links that contains documentation about the tool. The _setup_ property contains all the __scripts__ that must be executed before executing any command within the tool. For instance, for executing the Trimmomatic tool, it must be previously installed the Java Runtime Environment. Thus, in the Trimmomatic descriptor, we include the following setup: 
+As defined on the previous JSON schema, a tool description must include its _name_, _author_, _version_, _description_, _documentation_, _setup_, _required memory_ and _commands_. The _version_ property describes the version of the executable that is being considered by this descriptor. The _documentation_ property allows to add a collection of links that contains documentation about the tool. The _setup_ property contains all the __scripts__ that must be executed before executing any command within the tool. For instance, for executing the Trimmomatic command, it must be previously installed the Java Runtime Environment. Thus, in the Trimmomatic descriptor, we include the following setup: 
 ```json 
  "setup" : [ "apt-get install -y default-jre" ]
 ```
@@ -137,12 +137,12 @@ As defined on the previous JSON schema, a tool description must include its _nam
 
 _commands_ is an array of JSON objects that describes each command within a tool. For instance, the Trimmomatic tool has only one command, but the Velvet tool has two commands, namely, `velvetg` and `velveth`.
 For each _command_ in the array _commands_ it must exist its _name_, the _command_ itself, its _description_, its _priority_, its _arguments_, the _argumentComposer_ and its _outputs_. The _priority_ of each command within a tool is important for defining execution dependency among commands within the same tool. For instance, in the Velvet tool, although not explicitly defined as an argument, `velveth` uses files produced by `velvetg`. If the files are already produced, then it is not necessary to execute `velvetg` if data is the same. Homever, if data differs from the last execution or is not yet produced, it must be assured that `velvetg` is executed before `velveth`. Therefore, we have added the priority property to each command to assign an integer that reflect the execution order within commands of the same tool which do not have it explicitly, but which is needed. The _argumentsComposer_ item is the responsible for knowing how to concatenate the arguments, namely if arguments are passed as `argName=argValue` OR `argName:argValue` OR `argName-argValue`.
-The _arguments_ and the _outputs_ are both arrays of JSON objects. The many argumentComposer types supported by the NGSPipes repository support library are detailed in sub-section [2.1.3](#head213).
+ The many argumentComposer types supported by the NGSPipes repository support library are detailed in sub-section [2.1.3](#head213). The _arguments_ and the _outputs_ are both arrays of JSON objects.
 
 
 ####  <a name="head211"></a>2.1.1. Argument descriptions
 
-_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _argumentType_, if it is _isRequired_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _isRequired_ property, which can be defined as `true` or `false` indicates if is necessary to set a value to this argument or is an optional argument. As an example. consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
+_arguments_ is an array of JSON objects that describes each argument of a specific command. For each argument is required to define its _name_, its _argumentType_, if it is _isRequired_ and its _description_. The type of each argument must be one of the following: integer number (`int`); file (`file`); text (`string`); real number (`double`) or a directory (`directory`). The _isRequired_ property, which can be defined as `true` or `false`, indicates if is necessary to set a value to this argument or is an optional argument. As an example, consider the `trimmomatic` tool, which only has a command. For SINGLE END data,  one output ad input file are specified. Therefore, it is necessary to add to its descriptor the following information:
 
 ```json
 {
@@ -158,7 +158,7 @@ _arguments_ is an array of JSON objects that describes each argument of a specif
 	"description" : "Specifies the path to the fastq input file."
 },
 ```
-Both of the previous examples have the `isRequired` property set to false since for non  SINGLE END data, trimmomatic execution uses pairs of input and output files, which are described in the tool descriptor by other arguments.
+Both of the previous examples have the `isRequired` property set to `false` since for non  SINGLE END data, trimmomatic execution uses pairs of input and output files, which are described in the tool descriptor by other arguments.
 
 ####  <a name="head212"></a>2.1.2. Output descriptions
 
