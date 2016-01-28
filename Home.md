@@ -413,6 +413,7 @@ As depicted in the previous schema, the file `Configurators.json` includes all t
   "type": "object",
   "properties": {
     "name": {"type": "string" },
+    "builder": {"type": "string" },
     "uri": { "type": "string" },
     "setup": {
       "type": "array",
@@ -422,11 +423,13 @@ As depicted in the previous schema, the file `Configurators.json` includes all t
   "required": [ "name","uri","setup" ]
 }
 ```
-Thus, a tool configuration is a JSON file with the following information: `name` of the execution context; 
+Thus, a tool configuration is a JSON file with the following information: `name` of the file where is defined the execution context execution context (ex: `DockerConfig`); `builder` name of the execution context (ex: `Docker`);
 `setup}`, i.e., the scripts that are necessary to execute to assure the existence of the execution context; and the `uri` where the tool is. Next example describes that the tool is on a docker image and thus is necessary to install docker in the execution context.
 ```json
 {
-	"name" : "Docker",
+	"name" : "DockerConfig",
+         
+        "builder": "Docker"
 
 	"uri" : "simonalpha/ncbi-blast-docker",
 
